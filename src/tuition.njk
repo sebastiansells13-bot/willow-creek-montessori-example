@@ -1,6 +1,7 @@
 ---
 layout: layouts/page.njk
 title: Tuition Calculator
+description: "Estimate monthly Montessori tuition by program and days per week, with optional after-care."
 permalink: /tuition/
 ---
 <div class="wrapper" style="padding-top:3rem;">
@@ -20,12 +21,12 @@ permalink: /tuition/
         {% endfor %}
       </select>
 
-      <label>Days per week</label>
-      <div class="day-picker" id="days-picker">
-        <button type="button" data-days="2">2</button>
-        <button type="button" data-days="3">3</button>
-        <button type="button" data-days="4">4</button>
-        <button type="button" data-days="5" class="selected">5</button>
+      <span class="field-label" id="days-label">Days per week</span>
+      <div class="day-picker" id="days-picker" role="group" aria-labelledby="days-label">
+        <button type="button" data-days="2" aria-pressed="false">2</button>
+        <button type="button" data-days="3" aria-pressed="false">3</button>
+        <button type="button" data-days="4" aria-pressed="false">4</button>
+        <button type="button" data-days="5" class="selected" aria-pressed="true">5</button>
       </div>
 
       <div class="checkbox-row">
@@ -39,7 +40,7 @@ permalink: /tuition/
       <div class="calc-result__row"><span>Daily rate</span><span id="r-rate">$0</span></div>
       <div class="calc-result__row"><span>Days / week</span><span id="r-days">5</span></div>
       <div class="calc-result__row"><span>After-care</span><span id="r-aftercare">$0</span></div>
-      <div class="calc-result__total">
+      <div class="calc-result__total" role="status">
         <span>Estimated monthly</span>
         <span class="amount" id="r-total">$0</span>
       </div>

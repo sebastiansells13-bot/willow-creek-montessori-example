@@ -46,8 +46,10 @@
       btn.addEventListener("click", function () {
         document.querySelectorAll("#days-picker button").forEach(function (b) {
           b.classList.remove("selected");
+          b.setAttribute("aria-pressed", "false");
         });
         btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
         recalc();
       });
     });
